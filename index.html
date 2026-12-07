@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dice Set</title>
+<meta name="theme-color" content="#120f0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dice Set">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="result" id="panel" aria-live="polite">
+    <div class="total" id="total">–</div>
+    <div class="tag" id="tag"></div>
+    <div class="detail" id="detail">Choose your dice, then roll.</div>
+  </section>
+
+  <div class="tray empty" id="tray">Your tray is empty</div>
+  <div class="grid" id="grid"></div>
+
+  <div class="row">
+    <div class="seg" id="type" role="group" aria-label="Roll type">
+      <button data-t="a" aria-pressed="true">Attack</button>
+      <button data-t="c" aria-pressed="false">Check/Save</button>
+      <button data-t="d" aria-pressed="false">Damage</button>
+    </div>
+  </div>
+  <button class="tog" id="crit" aria-pressed="false" hidden>Critical hit: double the dice</button>
+
+  <div class="row">
+    <div class="seg" id="mode" role="group" aria-label="Advantage">
+      <button data-m="d" aria-pressed="false">Dis</button>
+      <button data-m="n" aria-pressed="true">Normal</button>
+      <button data-m="a" aria-pressed="false">Adv</button>
+    </div>
+    <div class="step" role="group" aria-label="Modifier">
+      <button id="minus" aria-label="Decrease modifier">−</button>
+      <output id="mod">+0</output>
+      <button id="plus" aria-label="Increase modifier">+</button>
+    </div>
+  </div>
+  <div class="hint" id="hint"></div>
+
+  <button class="btn" id="roll" disabled>Cast the dice</button>
+
+  <h2>Presets</h2>
+  <ul class="pl" id="presets"></ul>
+  <div class="save"><input id="pname" type="text" maxlength="30" placeholder="Name this roll, e.g. Longsword" aria-label="Preset name"><button class="tog" id="savep">Save tray</button></div>
+
+  <h2>Past rolls</h2>
+  <ul class="hist" id="hist"></ul>
+  <button class="link" id="clearHist">Clear history</button>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
