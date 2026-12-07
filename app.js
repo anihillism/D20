@@ -1,4 +1,5 @@
 const DICE=[4,6,8,10,12,20,100];
+const ORIGIN={4:[24,29.2],10:[24,21.7]}; // incentres, so the inner outline is inset evenly
 const SHAPES={
  4:'<polygon points="24,5 44,41 4,41"/>',
  6:'<rect x="7" y="7" width="34" height="34" rx="6"/>',
@@ -33,7 +34,8 @@ function buildGrid(){
   DICE.forEach(s=>{
     const b=document.createElement('button');
     b.className='die';b.dataset.s=s;b.setAttribute('aria-label','Add d'+s);
-    b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><g class="o">'+SHAPES[s]+'</g><g class="i" transform="translate(24 24) scale(.7) translate(-24 -24)">'+SHAPES[s]+'</g><text x="24" y="25">'+(s===100?'%':s)+'</text></svg><span class="badge" hidden></span>';
+    const o=ORIGIN[s]||[24,24];
+    b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><g class="o">'+SHAPES[s]+'</g><g class="i" transform="translate('+o[0]+' '+o[1]+') scale(.7) translate(-'+o[0]+' -'+o[1]+')">'+SHAPES[s]+'</g><text x="'+o[0]+'" y="'+(o[1]+1)+'">'+(s===100?'%':s)+'</text></svg><span class="badge" hidden></span>';
     b.onclick=()=>{tray[s]=(tray[s]||0)+1;render()};
     g.appendChild(b);
   });
@@ -69,7 +71,7 @@ function tumble(min,max,done){
   const total=$('total'),panel=$('panel');
   total.className='total tumble';
   $('tag').textContent='';$('tag').className='tag';
-  $('detail').textContent='The dice are cast…';
+  $('detail').textContent='Rolling…';
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
   panel.classList.add('shake');
   const delays=[40,40,45,50,55,65,80,95,115,140,170,210];

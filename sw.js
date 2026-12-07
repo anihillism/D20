@@ -1,4 +1,4 @@
-const V = 'dice-v1'; // bump this on every deploy so phones pick up changes
+const V = 'dice-v5'; // bump this on every deploy so phones pick up changes
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

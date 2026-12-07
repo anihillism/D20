@@ -1,4 +1,4 @@
-# Dice Set
+# Karmic Dice
 
 1. Create a GitHub repo and upload these files to the root (keep the icons folder).
 2. Settings > Pages > deploy from the main branch, root folder.
